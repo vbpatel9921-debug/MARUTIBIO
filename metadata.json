@@ -1,0 +1,6 @@
+{
+  "name": "Maruti Bio Energy",
+  "description": "Biomass briquettes manufacturer in Gujarat, India producing 90 MM, 8 MM, and Plate biomass briquettes for sustainable industrial fuel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

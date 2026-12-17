@@ -1,0 +1,228 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Biomass briquette product offered by Maruti Bio Energy with editable specifications and WhatsApp enquiry template.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Display name of the briquette product"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "pattern": "^[a-z0-9-]+$",
+          "description": "URL-friendly slug"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Product category or format label"
+        },
+        "shortDescription": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300,
+          "description": "Concise summary shown on product cards"
+        },
+        "fullDescription": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2500,
+          "description": "Detailed industrial description"
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "description": "Product image path or HTTPS URL"
+        },
+        "imageAlt": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200,
+          "description": "SEO image alt text"
+        },
+        "whatsappMessage": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 500,
+          "description": "Pre-filled WhatsApp enquiry message"
+        },
+        "applications": {
+          "type": "array",
+          "description": "Industrial fuel applications (max 12 items)"
+        },
+        "specifications": {
+          "type": "array",
+          "description": "Editable specification label/value pairs (max 20 items)"
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Numeric sort order for display"
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether the product is visible on the public website"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update"
+        }
+      },
+      "required": [
+        "name",
+        "slug",
+        "category",
+        "shortDescription",
+        "fullDescription",
+        "imageUrl",
+        "imageAlt",
+        "whatsappMessage",
+        "applications",
+        "specifications",
+        "sortOrder",
+        "isActive",
+        "updatedAt"
+      ]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Customer industrial fuel enquiry submitted from the contact or product page.",
+      "type": "object",
+      "properties": {
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "companyName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "mobileNumber": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 25
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 150
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "requiredQuantity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "in_review", "quoted", "closed"]
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "customerName",
+        "companyName",
+        "mobileNumber",
+        "email",
+        "city",
+        "productName",
+        "requiredQuantity",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteSetting": {
+      "title": "SiteSetting",
+      "description": "Editable website configuration document for company contact info, hero banners, or SEO settings.",
+      "type": "object",
+      "properties": {
+        "section": {
+          "type": "string",
+          "enum": ["company", "banner", "seo"]
+        },
+        "data": {
+          "type": "object"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["section", "data", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator role document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable biomass briquette product catalog, writable only by verified admins."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Customer sales enquiries; publicly creatable with strict validation, readable/manageable only by admins."
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSetting" },
+      "description": "Publicly readable company contact details, hero banner copy, and SEO settings; writable only by admins."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role registry keyed by Firebase Auth UID."
+    }
+  }
+}
