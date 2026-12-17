@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { signInWithPopup, signOut } from 'firebase/auth';
+import { getRedirectResult, signInWithPopup, signInWithRedirect, signOut } from 'firebase/auth';
 import {
   Check,
   Code2,
@@ -124,6 +124,10 @@ export function AdminDashboard({
   }, []);
 
   useEffect(() => {
+    getRedirectResult(auth).catch((err) => {
+      console.warn('Redirect sign-in note:', err);
+    });
+
     const unsub = auth.onAuthStateChanged(async (user) => {
       if (!user) {
         setUserEmail(null);
@@ -148,9 +152,38 @@ export function AdminDashboard({
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (err) {
-      console.error(err);
-      setAuthError('Sign-in was cancelled or blocked by popup settings. Please try again.');
+      const code = (err as { code?: string })?.code || '';
+      const msg = err instanceof Error ? err.message : String(err);
+      console.error('Google Sign-In error:', code, msg);
+
+      if (code === 'auth/popup-blocked' || code === 'auth/cancelled-popup-request') {
+        setAuthError(
+          'Your browser or preview frame blocked the sign-in popup. Click "Open Admin in New Tab" below to sign in directly, or allow popups for this site.'
+        );
+      } else if (code === 'auth/popup-closed-by-user') {
+        setAuthError(
+          'The Google sign-in window was closed before completing login. If you are inside an embedded preview frame, try "Open Admin in New Tab" below.'
+        );
+      } else if (code === 'auth/unauthorized-domain') {
+        setAuthError(
+          `Domain "${window.location.hostname}" is not authorized in Firebase Authentication. Add this domain under Firebase Console → Authentication → Settings → Authorized domains.`
+        );
+      } else {
+        setAuthError(`Sign-in failed (${code || 'unknown'}): ${msg}`);
+      }
     } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  const handleRedirectSignIn = async () => {
+    setAuthError('');
+    setAuthLoading(true);
+    try {
+      await signInWithRedirect(auth, googleProvider);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      setAuthError(`Redirect sign-in failed: ${msg}`);
       setAuthLoading(false);
     }
   };
@@ -435,10 +468,31 @@ export function AdminDashboard({
           >
             {authLoading ? 'Opening Google Sign-In...' : 'Sign in with Google'}
           </button>
+
+          <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <a
+              href={typeof window !== 'undefined' ? window.location.href : '/admin'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-[#F4F7F5] hover:bg-slate-200 border border-slate-200 text-[#123324] text-xs font-semibold rounded-lg transition-colors"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              <span>Open Admin in New Tab</span>
+            </a>
+            <button
+              type="button"
+              disabled={authLoading}
+              onClick={handleRedirectSignIn}
+              className="py-2.5 px-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+            >
+              Use Redirect Sign-In
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={() => onNavigate({ page: 'home' })}
-            className="w-full mt-3 py-2.5 px-4 text-sm text-slate-600 hover:text-[#123324] cursor-pointer"
+            className="w-full mt-4 py-2 px-4 text-sm text-slate-600 hover:text-[#123324] cursor-pointer"
           >
             ← Return to Website
           </button>
