@@ -97,7 +97,10 @@ export function ContactPage({ company, products, preselectedProduct }: ContactPa
   }. Please share pricing and availability.`;
 
   const safeMapEmbed = sanitizeSafeUrl(company.googleMapsEmbedUrl);
-  const safeMapLink = sanitizeSafeUrl(company.googleMapsUrl, 'https://maps.google.com/?q=Gujarat,India');
+  const safeMapLink = sanitizeSafeUrl(
+    company.googleMapsUrl,
+    'https://maps.google.com/?q=Tikar+Road,+GJ+SH+321,+Halvad,+Gujarat+363330'
+  );
 
   return (
     <div className="bg-[#F4F7F5] min-h-screen">
@@ -352,8 +355,13 @@ export function ContactPage({ company, products, preselectedProduct }: ContactPa
                 <div className="flex items-start gap-3">
                   <Phone className="w-5 h-5 text-[#16A34A] shrink-0 mt-0.5" />
                   <div>
-                    <div className="font-semibold text-[#123324]">Phone Number</div>
-                    <div className="text-slate-700 font-mono-tabular mt-0.5">{company.phone}</div>
+                    <div className="font-semibold text-[#123324]">
+                      Contact Person & Phone
+                    </div>
+                    <div className="text-slate-700 mt-0.5">
+                      {company.contactPerson ? `${company.contactPerson} · ` : ''}
+                      <span className="font-mono-tabular">{company.phone}</span>
+                    </div>
                   </div>
                 </div>
 

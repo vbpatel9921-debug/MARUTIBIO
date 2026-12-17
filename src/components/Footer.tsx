@@ -137,9 +137,10 @@ export function Footer({ company, products, onNavigate }: FooterProps) {
                 <Phone className="w-4 h-4 text-[#4ADE80] shrink-0" />
                 <a
                   href={`tel:${company.phone.replace(/[^+\d]/g, '')}`}
-                  className="hover:text-white transition-colors font-mono-tabular"
+                  className="hover:text-white transition-colors"
                 >
-                  {company.phone}
+                  {company.contactPerson ? `${company.contactPerson} · ` : ''}
+                  <span className="font-mono-tabular">{company.phone}</span>
                 </a>
               </li>
               <li className="flex items-center gap-2.5">

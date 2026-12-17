@@ -40,6 +40,7 @@ export interface Enquiry {
 
 export interface CompanySettings {
   companyName: string;
+  contactPerson?: string;
   tagline: string;
   locationShort: string;
   address: string;

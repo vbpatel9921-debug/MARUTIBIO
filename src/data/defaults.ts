@@ -4,12 +4,16 @@ export const COMPANY_LOGO_PATH = '/assets/aistudio/2023-07-30_26cf0211.jpg';
 
 export const AVAILABLE_STUDIO_IMAGES = [
   {
-    label: 'Hero Factory Facility (16:9)',
-    url: '/src/assets/images/hero_biomass_factory_1797485074862.jpg',
+    label: '90 MM Briquettes Plant Hero (16:9)',
+    url: '/src/assets/images/hero_90mm_biomass_plant_1797487313363.jpg',
   },
   {
-    label: '90 MM Biomass Briquettes',
-    url: '/src/assets/images/product_90mm_briquettes_1797485076149.jpg',
+    label: '90 MM Extrusion Press Line (16:9)',
+    url: '/src/assets/images/process_90mm_briquette_press_1797487314558.jpg',
+  },
+  {
+    label: '90 MM Biomass Briquettes Stack (4:3)',
+    url: '/src/assets/images/product_90mm_briquettes_hq_1797487315048.jpg',
   },
   {
     label: '8 MM Biomass Briquettes',
@@ -20,12 +24,12 @@ export const AVAILABLE_STUDIO_IMAGES = [
     url: '/src/assets/images/product_plate_briquettes_1797485078371.jpg',
   },
   {
-    label: 'Manufacturing Process Line (16:9)',
-    url: '/src/assets/images/factory_manufacturing_process_1797485079998.jpg',
-  },
-  {
     label: 'Quality Inspection & Dispatch',
     url: '/src/assets/images/quality_inspection_dispatch_1797485098137.jpg',
+  },
+  {
+    label: 'Exterior Biomass Plant (16:9)',
+    url: '/src/assets/images/hero_biomass_factory_1797485074862.jpg',
   },
 ];
 
@@ -39,7 +43,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
       'High-density 90 MM cylindrical biomass fuel engineered for industrial boilers, furnaces, and continuous thermal operations.',
     fullDescription:
       'Our 90 MM Biomass Briquettes are mechanically compressed from dry agricultural and forestry biomass residues without synthetic binders. Designed for large-scale industrial boilers and thermal fluid heaters, they offer uniform feeding, clean handling, and reliable combustion characteristics for continuous manufacturing shifts.',
-    imageUrl: '/src/assets/images/product_90mm_briquettes_1797485076149.jpg',
+    imageUrl: '/src/assets/images/product_90mm_briquettes_hq_1797487315048.jpg',
     imageAlt: '90 MM Biomass Briquettes manufactured by Maruti Bio Energy in Gujarat',
     whatsappMessage:
       'Hello Maruti Bio Energy, I am interested in your 90 MM Biomass Briquettes. Please share product details, pricing and availability.',
@@ -130,14 +134,15 @@ export const DEFAULT_PRODUCTS: Product[] = [
 
 export const DEFAULT_COMPANY_SETTINGS: CompanySettings = {
   companyName: 'Maruti Bio Energy',
+  contactPerson: 'Litesh Patel',
   tagline: 'Sustainable Biomass Briquettes for a Greener Tomorrow.',
-  locationShort: 'Gujarat, India',
-  address: 'Industrial Biomass Manufacturing Facility, Gujarat, India (Editable in Admin Panel)',
-  phone: '+91 98765 43210',
-  whatsappNumber: '919876543210',
-  email: 'info@marutibioenergy.com',
-  googleMapsUrl: 'https://maps.google.com/?q=Gujarat,India',
-  googleMapsEmbedUrl: 'https://www.google.com/maps?q=Gujarat,India&output=embed',
+  locationShort: 'Halvad, Gujarat, India',
+  address: 'Tikar Road, GJ SH 321, Halvad, Gujarat 363330',
+  phone: '+91 99132 53108',
+  whatsappNumber: '919913253108',
+  email: 'marutibioenergy@gmail.com',
+  googleMapsUrl: 'https://maps.google.com/?q=Tikar+Road,+GJ+SH+321,+Halvad,+Gujarat+363330',
+  googleMapsEmbedUrl: 'https://www.google.com/maps?q=Tikar+Road,+GJ+SH+321,+Halvad,+Gujarat+363330&output=embed',
   overviewText:
     'Maruti Bio Energy is focused on providing biomass-based fuel solutions for industries. Our goal is to support sustainable energy practices by manufacturing quality biomass briquettes for industrial applications.',
   missionText:
@@ -155,8 +160,8 @@ export const DEFAULT_BANNER_SETTINGS: BannerSettings = {
   heroSubtitle: 'Sustainable Biomass Briquettes for a Greener Tomorrow.',
   primaryCtaLabel: 'Explore Our Products',
   secondaryCtaLabel: 'Contact Our Team',
-  heroImageUrl: '/src/assets/images/hero_biomass_factory_1797485074862.jpg',
-  processImageUrl: '/src/assets/images/factory_manufacturing_process_1797485079998.jpg',
+  heroImageUrl: '/src/assets/images/hero_90mm_biomass_plant_1797487313363.jpg',
+  processImageUrl: '/src/assets/images/process_90mm_briquette_press_1797487314558.jpg',
   qualityImageUrl: '/src/assets/images/quality_inspection_dispatch_1797485098137.jpg',
   announcementText: 'Industrial Biomass Briquette Supply Across Gujarat & India — Bulk & Scheduled Dispatch Available',
   showAnnouncement: false,

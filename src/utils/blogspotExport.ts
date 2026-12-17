@@ -187,8 +187,8 @@ export function generateBlogspotHtml(params: {
       <p style="margin:0 0 8px;font-size:15px;color:#334155;"><strong>Address:</strong> ${escapeHtml(
         company.address
       )}</p>
-      <p style="margin:0 0 8px;font-size:15px;color:#334155;"><strong>Phone:</strong> ${escapeHtml(
-        company.phone
+      <p style="margin:0 0 8px;font-size:15px;color:#334155;"><strong>Contact:</strong> ${escapeHtml(
+        company.contactPerson ? `${company.contactPerson} — ${company.phone}` : company.phone
       )}</p>
       <p style="margin:0 0 18px;font-size:15px;color:#334155;"><strong>Email:</strong> ${escapeHtml(
         company.email

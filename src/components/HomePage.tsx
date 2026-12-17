@@ -429,7 +429,10 @@ export function HomePage({ products, company, banner, onNavigate }: HomePageProp
               <div className="flex flex-wrap gap-6 text-xs sm:text-sm text-slate-300">
                 <span className="inline-flex items-center gap-2">
                   <Phone className="w-4 h-4 text-[#4ADE80]" />
-                  <span className="font-mono-tabular">{company.phone}</span>
+                  <span>
+                    {company.contactPerson ? `${company.contactPerson} · ` : ''}
+                    <span className="font-mono-tabular">{company.phone}</span>
+                  </span>
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <Mail className="w-4 h-4 text-[#4ADE80]" />

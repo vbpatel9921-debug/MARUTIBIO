@@ -210,7 +210,7 @@ export async function saveProduct(product: Product): Promise<void> {
     category: product.category.trim().slice(0, 60),
     shortDescription: product.shortDescription.trim().slice(0, 300),
     fullDescription: product.fullDescription.trim().slice(0, 2500),
-    imageUrl: sanitizeSafeUrl(product.imageUrl, '/src/assets/images/product_90mm_briquettes_1797485076149.jpg').slice(0, 500),
+    imageUrl: sanitizeSafeUrl(product.imageUrl, '/src/assets/images/product_90mm_briquettes_hq_1797487315048.jpg').slice(0, 500),
     imageAlt: product.imageAlt.trim().slice(0, 200),
     whatsappMessage: product.whatsappMessage.trim().slice(0, 500),
     applications: product.applications

@@ -256,7 +256,7 @@ export function AdminDashboard({
       category: 'Industrial Biomass Fuel',
       shortDescription: '',
       fullDescription: '',
-      imageUrl: AVAILABLE_STUDIO_IMAGES[1].url,
+      imageUrl: AVAILABLE_STUDIO_IMAGES[2].url,
       imageAlt: 'Maruti Bio Energy Biomass Briquettes',
       whatsappMessage:
         'Hello Maruti Bio Energy, I am interested in this biomass briquette product. Please share product details, pricing and availability.',
@@ -1160,7 +1160,21 @@ export function AdminDashboard({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-1.5">
+                  Contact Person Name
+                </label>
+                <input
+                  type="text"
+                  value={companyDraft.contactPerson || ''}
+                  onChange={(e) =>
+                    setCompanyDraft({ ...companyDraft, contactPerson: e.target.value })
+                  }
+                  placeholder="e.g. Litesh Patel"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm"
+                />
+              </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-600 mb-1.5">
                   Call Now Phone Number
@@ -1368,6 +1382,18 @@ export function AdminDashboard({
                   }
                   className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-xs mb-2"
                 />
+                <select
+                  value=""
+                  onChange={(e) => {
+                    if (e.target.value) setBannerDraft({ ...bannerDraft, heroImageUrl: e.target.value });
+                  }}
+                  className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-[#F4F7F5] text-xs text-slate-700 mb-2"
+                >
+                  <option value="">Choose built-in photo...</option>
+                  {AVAILABLE_STUDIO_IMAGES.map((img) => (
+                    <option key={img.url} value={img.url}>{img.label}</option>
+                  ))}
+                </select>
                 <div className="aspect-[16/9] rounded-lg overflow-hidden border border-slate-200">
                   <SafeImage src={bannerDraft.heroImageUrl} alt="Hero banner preview" className="w-full h-full object-cover" />
                 </div>
@@ -1384,6 +1410,18 @@ export function AdminDashboard({
                   }
                   className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-xs mb-2"
                 />
+                <select
+                  value=""
+                  onChange={(e) => {
+                    if (e.target.value) setBannerDraft({ ...bannerDraft, processImageUrl: e.target.value });
+                  }}
+                  className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-[#F4F7F5] text-xs text-slate-700 mb-2"
+                >
+                  <option value="">Choose built-in photo...</option>
+                  {AVAILABLE_STUDIO_IMAGES.map((img) => (
+                    <option key={img.url} value={img.url}>{img.label}</option>
+                  ))}
+                </select>
                 <div className="aspect-[16/9] rounded-lg overflow-hidden border border-slate-200">
                   <SafeImage src={bannerDraft.processImageUrl} alt="Process visual preview" className="w-full h-full object-cover" />
                 </div>
@@ -1400,6 +1438,18 @@ export function AdminDashboard({
                   }
                   className="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-xs mb-2"
                 />
+                <select
+                  value=""
+                  onChange={(e) => {
+                    if (e.target.value) setBannerDraft({ ...bannerDraft, qualityImageUrl: e.target.value });
+                  }}
+                  className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-[#F4F7F5] text-xs text-slate-700 mb-2"
+                >
+                  <option value="">Choose built-in photo...</option>
+                  {AVAILABLE_STUDIO_IMAGES.map((img) => (
+                    <option key={img.url} value={img.url}>{img.label}</option>
+                  ))}
+                </select>
                 <div className="aspect-[16/9] rounded-lg overflow-hidden border border-slate-200">
                   <SafeImage src={bannerDraft.qualityImageUrl} alt="Quality bay preview" className="w-full h-full object-cover" />
                 </div>
