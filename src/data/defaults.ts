@@ -20,8 +20,8 @@ export const AVAILABLE_STUDIO_IMAGES = [
     url: '/src/assets/images/product_8mm_briquettes_1797485077295.jpg',
   },
   {
-    label: 'Plate Briquettes',
-    url: '/src/assets/images/product_plate_briquettes_1797485078371.jpg',
+    label: '16 MM Biomass Briquettes (4:3)',
+    url: '/src/assets/images/product_16mm_briquettes_1797488131310.jpg',
   },
   {
     label: 'Quality Inspection & Dispatch',
@@ -99,33 +99,33 @@ export const DEFAULT_PRODUCTS: Product[] = [
     isActive: true,
   },
   {
-    id: 'plate-briquettes',
-    name: 'Plate Briquettes',
-    slug: 'plate-briquettes',
-    category: 'Block & Plate Briquettes',
+    id: '16-mm-biomass-briquettes',
+    name: '16 MM Briquettes',
+    slug: '16-mm-biomass-briquettes',
+    category: 'Cylindrical Briquettes',
     shortDescription:
-      'Dense rectangular plate biomass briquettes designed for manual-fed furnaces, brick kilns, and heavy industrial combustion.',
+      'Uniform 16 MM cylindrical biomass briquettes engineered for stoker boilers, thermic fluid heaters, and continuous industrial combustion.',
     fullDescription:
-      'Maruti Bio Energy Plate Briquettes are dense rectangular biomass blocks built for steady burning, convenient stacking, and space-efficient warehouse storage. Ideal for manual-fed boilers, refractory kilns, and high-thermal-load industrial operations seeking a dependable solid biofuel alternative.',
-    imageUrl: '/src/assets/images/product_plate_briquettes_1797485078371.jpg',
-    imageAlt: 'Plate Briquettes industrial biomass fuel stacked on wooden pallet',
+      'Maruti Bio Energy 16 MM Biomass Briquettes are high-density cylindrical biofuel pellets compressed from dry agricultural and sawdust biomass without synthetic binders. Their balanced 16 MM diameter supports smooth conveyor handling, steady air-flow combustion, and dependable thermal output in industrial boilers, gasifiers, and process heaters.',
+    imageUrl: '/src/assets/images/product_16mm_briquettes_1797488131310.jpg',
+    imageAlt: '16 MM Biomass Briquettes industrial biofuel produced by Maruti Bio Energy',
     whatsappMessage:
-      'Hello Maruti Bio Energy, I am interested in your Plate Briquettes. Please share product details, pricing and availability.',
+      'Hello Maruti Bio Energy, I am interested in your 16 MM Biomass Briquettes. Please share product details, pricing and availability.',
     applications: [
-      'Manual-Fed Industrial Boilers',
-      'Ceramic & Refractory Furnaces',
-      'Brick & Tile Kilns',
-      'Foundry & Metal Pre-Heating',
-      'Agricultural Processing Plants',
-      'Heavy Industrial Fuel Consumers',
+      'Industrial Steam Boilers',
+      'Automated & Semi-Automatic Stoker Boilers',
+      'Thermic Fluid Heaters',
+      'Biomass Gasifiers',
+      'Textile & Food Processing Units',
+      'Ceramic & Chemical Heating Plants',
     ],
     specifications: [
-      { label: 'Form Factor', value: 'Rectangular Compressed Plate Briquettes' },
-      { label: 'Raw Material', value: 'Dry Fibrous Biomass Blend (Editable in Admin)' },
+      { label: 'Diameter / Format', value: '16 MM Cylindrical Briquettes' },
+      { label: 'Raw Material', value: 'Dry Agricultural & Sawdust Biomass (Editable in Admin)' },
       { label: 'Gross Calorific Value (GCV)', value: 'Provided per batch test report (Editable in Admin)' },
       { label: 'Moisture Content', value: 'Batch-verified prior to dispatch (Editable in Admin)' },
       { label: 'Ash Content', value: 'Lab-tested per lot (Editable in Admin)' },
-      { label: 'Packaging & Dispatch', value: 'Palletized stacks / Bulk truckload (Editable in Admin)' },
+      { label: 'Packaging & Dispatch', value: 'HDPE bags / Jumbo bags / Bulk tipper (Editable in Admin)' },
     ],
     sortOrder: 3,
     isActive: true,
@@ -170,12 +170,12 @@ export const DEFAULT_BANNER_SETTINGS: BannerSettings = {
 export const DEFAULT_SEO_SETTINGS: SeoSettings = {
   metaTitle: 'Maruti Bio Energy – Biomass Briquettes Manufacturer in Gujarat',
   metaDescription:
-    'Maruti Bio Energy manufactures 90 MM, 8 MM, and Plate biomass briquettes in Gujarat, India for textile, chemical, paper, ceramic, and boiler industries.',
+    'Maruti Bio Energy manufactures 90 MM, 16 MM, and 8 MM biomass briquettes in Gujarat, India for textile, chemical, paper, ceramic, and boiler industries.',
   keywords:
-    'Biomass Briquettes Manufacturer in Gujarat, 90 MM Biomass Briquettes, 8 MM Biomass Briquettes, Plate Briquettes Manufacturer, Biomass Fuel Supplier India, Industrial Biomass Fuel',
+    'Biomass Briquettes Manufacturer in Gujarat, 90 MM Biomass Briquettes, 16 MM Biomass Briquettes, 8 MM Biomass Briquettes, Biomass Fuel Supplier India, Industrial Biomass Fuel',
   ogTitle: 'Maruti Bio Energy – Biomass Briquettes Manufacturer in Gujarat',
   ogDescription:
-    'Sustainable 90 MM, 8 MM, and Plate biomass briquettes for industrial boilers and furnaces across India.',
+    'Sustainable 90 MM, 16 MM, and 8 MM biomass briquettes for industrial boilers and furnaces across India.',
   ogImageUrl: '/assets/aistudio/2023-07-30_26cf0211.jpg',
   canonicalUrl: '',
 };
@@ -203,7 +203,7 @@ export const MANUFACTURING_STEPS = [
     step: '04',
     title: 'Briquette Manufacturing',
     description:
-      'High-pressure mechanical extrusion and stamping presses form dense 90 MM, 8 MM, and Plate briquettes using natural lignin bonding.',
+      'High-pressure mechanical extrusion and pelleting presses form dense 90 MM, 16 MM, and 8 MM briquettes using natural lignin bonding.',
   },
   {
     step: '05',

@@ -16,7 +16,7 @@ export function SeoHead({ seo, company, products, route }: SeoHeadProps) {
     if (route.page === 'products') {
       pageTitle = `Biomass Briquette Products | ${company.companyName}`;
       pageDescription =
-        'Explore 90 MM Biomass Briquettes, 8 MM Biomass Briquettes, and Plate Briquettes manufactured in Gujarat, India for industrial boilers.';
+        'Explore 90 MM Biomass Briquettes, 16 MM Biomass Briquettes, and 8 MM Biomass Briquettes manufactured in Gujarat, India for industrial boilers.';
     } else if (route.page === 'product-detail') {
       const product = products.find((p) => p.slug === route.slug);
       if (product) {

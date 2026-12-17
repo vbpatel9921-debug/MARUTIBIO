@@ -41,7 +41,7 @@ async function createServer() {
       { loc: '/products', priority: '0.9', changefreq: 'weekly' },
       { loc: '/products/90-mm-biomass-briquettes', priority: '0.9', changefreq: 'weekly' },
       { loc: '/products/8-mm-biomass-briquettes', priority: '0.9', changefreq: 'weekly' },
-      { loc: '/products/plate-briquettes', priority: '0.9', changefreq: 'weekly' },
+      { loc: '/products/16-mm-biomass-briquettes', priority: '0.9', changefreq: 'weekly' },
       { loc: '/about', priority: '0.8', changefreq: 'monthly' },
       { loc: '/process', priority: '0.8', changefreq: 'monthly' },
       { loc: '/contact', priority: '0.8', changefreq: 'monthly' },

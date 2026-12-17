@@ -295,7 +295,7 @@ export function HomePage({ products, company, banner, onNavigate }: HomePageProp
                       Multiple Industrial Formats
                     </h3>
                     <p className="text-sm text-slate-300 mt-1 leading-relaxed">
-                      Dedicated lines for 90 MM briquettes, 8 MM briquettes, and Plate briquettes tailored to different boiler feed systems.
+                      Dedicated lines for 90 MM briquettes, 16 MM briquettes, and 8 MM briquettes tailored to different boiler feed systems.
                     </p>
                   </div>
                 </div>

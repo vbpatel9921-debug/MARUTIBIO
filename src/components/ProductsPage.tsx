@@ -35,7 +35,7 @@ export function ProductsPage({ products, company, onNavigate }: ProductsPageProp
             Biomass Briquettes & Industrial Fuel Products
           </h1>
           <p className="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-            Explore our 90 MM Briquettes, 8 MM Briquettes, and Plate Briquettes manufactured in Gujarat for industrial thermal systems.
+            Explore our 90 MM Briquettes, 16 MM Briquettes, and 8 MM Briquettes manufactured in Gujarat for industrial thermal systems.
           </p>
         </div>
       </section>

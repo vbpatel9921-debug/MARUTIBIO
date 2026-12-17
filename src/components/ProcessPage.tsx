@@ -21,7 +21,7 @@ export function ProcessPage({ company, banner, onNavigate }: ProcessPageProps) {
             Biomass Briquette Manufacturing Process
           </h1>
           <p className="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-            Six disciplined production stages converting loose agricultural residues into high-density 90 MM, 8 MM, and Plate biomass fuel.
+            Six disciplined production stages converting loose agricultural residues into high-density 90 MM, 16 MM, and 8 MM biomass fuel.
           </p>
         </div>
       </section>

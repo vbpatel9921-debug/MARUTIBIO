@@ -39,7 +39,7 @@ export function AboutPage({ company, banner, onNavigate }: AboutPageProps) {
                 {company.overviewText}
               </p>
               <p className="text-base text-slate-600 leading-relaxed mb-6">
-                Operating from {company.locationShort}, {company.companyName} focuses on transforming dry agricultural and forestry biomass residues into standardized 90 MM briquettes, 8 MM briquettes, and Plate briquettes suited for industrial steam boilers, thermic fluid heaters, and process furnaces.
+                Operating from {company.locationShort}, {company.companyName} focuses on transforming dry agricultural and forestry biomass residues into standardized 90 MM briquettes, 16 MM briquettes, and 8 MM briquettes suited for industrial steam boilers, thermic fluid heaters, and process furnaces.
               </p>
               <div className="flex items-center gap-4 pt-4 border-t border-slate-200">
                 <img
